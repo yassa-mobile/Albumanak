@@ -213,8 +213,8 @@ function muat(){
   $('grid').innerHTML = '<div class="skel"></div>'.repeat(8);
   api(API_URL + '?action=album')
     .then(j => { semua = j.data; isiWilayah(); statistik(); render(true); })
-    .catch(() => {
-      $('grid').innerHTML = '<div class="galat" style="grid-column:1/-1">Data belum bisa dimuat. Muat ulang halaman, atau hubungi admin yayasan.</div>';
+    .catch(e => {
+      $('grid').innerHTML = '<div class="galat" style="grid-column:1/-1">Data belum bisa dimuat. Muat ulang halaman, atau hubungi admin yayasan.<br><small>Versi 2. Rincian: ' + esc(e.name + ': ' + e.message) + '</small></div>';
       $('hasil').textContent = '';
     });
 }
