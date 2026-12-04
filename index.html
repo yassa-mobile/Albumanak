@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Album Anak Asuh | Yayasan Salam Satu Aspal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --aspal:#1d2530; --aspal2:#2b3644; --marka:#f5b81c; --langit:#e8eef3;
+  --kertas:#f7f8fa; --teks:#1d2530; --redam:#5f6b7a; --garis:#d9e0e7;
+  --yatim:#1f6f8b; --piatu:#a23b4a; --disab:#5b4b9a;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--kertas);color:var(--teks);line-height:1.55}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--marka);outline-offset:2px}
+
+header{background:var(--aspal);color:#fff;padding:56px 20px 0;position:relative}
+.wrap{max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem;letter-spacing:.01em}
+.brand i{display:block;width:34px;height:34px;border-radius:8px;background:var(--aspal2);position:relative}
+.brand i::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:4px;margin-left:-2px;
+  background:repeating-linear-gradient(var(--marka) 0 6px,transparent 6px 11px)}
+.hero{padding:44px 0 40px;max-width:720px}
+h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;font-weight:800}
+.hero p{margin-top:16px;color:#c3ccd7;font-size:1.05rem;max-width:56ch}
+.marka{height:8px;margin:0 -20px;background:repeating-linear-gradient(90deg,var(--marka) 0 44px,transparent 44px 76px)}
+
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;padding:22px 0}
+.stats div{min-width:110px}
+.stats b{display:block;font-family:'Bricolage Grotesque';font-size:1.9rem;line-height:1.1}
+.stats span{font-size:.85rem;color:var(--redam)}
+
+.filter{position:sticky;top:0;z-index:5;background:rgba(247,248,250,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--garis)}
+.filter .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px}
+.field{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--redam);font-weight:500}
+select,input[type=search]{font:inherit;font-size:.95rem;color:var(--teks);padding:10px 12px;border:1px solid var(--garis);border-radius:10px;background:#fff;min-width:180px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chip{font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--garis);background:#fff;color:var(--teks);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--aspal)}
+.chip[aria-pressed=true]{background:var(--aspal);border-color:var(--aspal);color:#fff}
+
+main{padding:28px 20px 64px}
+.hasil{color:var(--redam);font-size:.92rem;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--garis);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.foto{aspect-ratio:4/5;background:var(--langit);position:relative;overflow:hidden}
+.foto img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+dialog#zoom{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;box-shadow:none;overflow:hidden}
+dialog#zoom[open]{display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#zoom::backdrop{background:rgba(15,20,28,.88)}
+#zoom .zin{position:relative;display:flex;flex-direction:column;align-items:center;max-width:100%;cursor:zoom-out}
+#zoom img{max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);width:auto;height:auto;border-radius:12px;display:block;background:#fff}
+#zoom p{color:#fff;margin-top:12px;font-weight:600}
+#zoom .zx{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--aspal);font-size:1.2rem;font-weight:700;cursor:pointer;line-height:1}
+.foto .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:'Bricolage Grotesque';font-size:3.2rem;font-weight:800;color:#9aa8b7}
+.info{padding:14px 16px 18px}
+.info h3{font-size:1.08rem;font-weight:600;line-height:1.3}
+.sek{font-size:.88rem;color:var(--redam);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1.5px solid currentColor}
+.t-yatim{color:var(--yatim)}.t-piatu{color:var(--piatu)}.t-disab{color:var(--disab)}
+.wil{font-size:.8rem;color:var(--redam);margin-top:10px}
+.alm{font-size:.82rem;color:var(--redam);margin-top:10px;line-height:1.4}.alm b{font-weight:600}
+
+.kosong,.galat{text-align:center;padding:64px 20px;color:var(--redam)}
+.galat{color:var(--piatu)}
+.more{display:block;margin:34px auto 0;font:inherit;font-weight:600;padding:12px 28px;border-radius:10px;border:0;background:var(--marka);color:var(--aspal);cursor:pointer}
+.skel{height:340px;border-radius:14px;background:linear-gradient(90deg,#e9edf1,#f4f6f8,#e9edf1);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+.pilih{margin-top:14px;width:100%;font:inherit;font-weight:600;font-size:.92rem;padding:10px;border-radius:10px;border:0;background:var(--marka);color:var(--aspal);cursor:pointer}
+.pilih:hover{background:#e6a90f}
+.card .info{flex:1;display:flex;flex-direction:column}.card .info .pilih{margin-top:auto}.wil{margin-bottom:14px}
+dialog{border:0;border-radius:16px;padding:0;width:min(460px,calc(100% - 32px));color:var(--teks);box-shadow:0 20px 60px rgba(29,37,48,.35)}
+dialog::backdrop{background:rgba(29,37,48,.6)}
+.dlg{padding:26px}
+.dlg h2{font-size:1.4rem;line-height:1.2}
+.dlg .sub{color:var(--redam);font-size:.92rem;margin:8px 0 18px}
+.dlg label{display:block;font-size:.82rem;font-weight:600;margin-bottom:12px}
+.dlg input,.dlg textarea{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--garis);border-radius:10px}
+.dlg textarea{min-height:76px;resize:vertical}
+.aksi{display:flex;gap:10px;margin-top:8px}
+.aksi button{flex:1;font:inherit;font-weight:600;padding:11px;border-radius:10px;cursor:pointer;border:1.5px solid var(--garis);background:#fff;color:var(--teks)}
+.aksi .kirim{background:var(--aspal);border-color:var(--aspal);color:#fff}
+.aksi button:disabled{opacity:.6;cursor:wait}
+.pesan-galat{color:var(--piatu);font-size:.88rem;margin-bottom:10px}
+.ok{text-align:center;padding:10px 0}.ok h2{margin-bottom:8px}
+[hidden]{display:none!important}
+.pilih[aria-pressed=true]{background:var(--aspal);color:#fff}
+.pilih:disabled{background:#e4e8ed;color:var(--redam);cursor:not-allowed}.pilih:disabled:hover{background:#e4e8ed}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--aspal);color:#fff;padding:12px 20px;display:flex;justify-content:center;align-items:center;gap:18px;border-top:4px solid var(--marka)}
+.bar button{font:inherit;font-weight:600;padding:10px 22px;border-radius:10px;border:0;background:var(--marka);color:var(--aspal);cursor:pointer}
+body.adabar{padding-bottom:76px}
+.daftar{list-style:none;padding:0;margin:12px 0 4px;max-height:150px;overflow:auto;border:1px solid var(--garis);border-radius:10px}
+.daftar li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:.92rem;font-weight:600}
+.daftar li+li{border-top:1px solid var(--garis)}
+.hapus{font:inherit;font-size:.82rem;font-weight:500;color:var(--piatu);background:none;border:0;cursor:pointer;text-decoration:underline}
+footer{background:var(--aspal);color:#aeb8c5;padding:30px 20px;font-size:.88rem}
+footer b{color:#fff}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+@media (max-width:640px){.chips{margin-left:0}.field,select,input[type=search]{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><i></i> Yayasan Salam Satu Aspal</div>
+    <div class="hero">
+      <h1>Kenali anak-anak yang menunggu uluran tanganmu</h1>
+      <p>Setiap anak di album ini terdaftar sebagai anak asuh yayasan. Pilih wilayah atau kondisi anak, lalu hubungi kami untuk mulai mendampingi pendidikannya.</p>
+    </div>
+  </div>
+  <div class="marka"></div>
+</header>
+
+<div class="wrap"><div class="stats" id="stats" aria-live="polite"></div></div>
+
+<section class="filter" aria-label="Filter anak">
+  <div class="wrap">
+    <label class="field">Wilayah
+      <select id="wilayah"><option value="">Semua wilayah</option></select>
+    </label>
+    <label class="field">Cari nama
+      <input type="search" id="cari" placeholder="Ketik nama anak atau nama alm">
+    </label>
+    <div class="chips" role="group" aria-label="Kondisi anak">
+      <button class="chip" data-f="" aria-pressed="true">Semua</button>
+      <button class="chip" data-f="yatim" aria-pressed="false">Yatim</button>
+      <button class="chip" data-f="yatimPiatu" aria-pressed="false">Yatim Piatu</button>
+      <button class="chip" data-f="disabilitas" aria-pressed="false">Disabilitas</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <p class="hasil" id="hasil" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" hidden>Tampilkan lebih banyak</button>
+</main>
+
+<div class="bar" id="bar" hidden><span id="jml"></span><button type="button" id="lanjut">Lanjutkan</button></div>
+
+<dialog id="dlg" aria-labelledby="dj"><div class="dlg">
+ <form id="frm" novalidate>
+  <h2 id="dj">Anak yang Anda pilih</h2>
+  <ul class="daftar" id="daftar"></ul>
+  <p class="sub">Isi data Anda satu kali untuk semua anak di atas. Tim yayasan akan menghubungi lewat WhatsApp untuk langkah berikutnya.</p>
+  <label>Nama Anda<input id="fn" autocomplete="name" required></label>
+  <label>Nomor WhatsApp<input id="fw" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></label>
+  <label>Email (boleh dikosongkan)<input id="fe" type="email" autocomplete="email"></label>
+  <label>Pesan (boleh dikosongkan)<textarea id="fp"></textarea></label>
+  <p class="pesan-galat" id="fg" hidden></p>
+  <div class="aksi"><button type="button" id="batal">Batal</button><button type="submit" class="kirim" id="kirim">Kirim minat</button></div>
+ </form>
+ <div class="ok" id="ok" hidden><h2>Terima kasih</h2><p class="sub" id="oktxt"></p>
+  <div class="aksi"><button type="button" id="tutup">Tutup</button></div></div>
+</div></dialog>
+
+<dialog id="zoom" aria-label="Foto diperbesar"><div class="zin"><button type="button" class="zx" aria-label="Tutup foto">✕</button><img id="zfoto" alt="" referrerpolicy="no-referrer"><p id="znama"></p></div></dialog>
+
+<footer>
+  <div class="wrap"><b>Yayasan Salam Satu Aspal</b><br>
+  Data anak ditampilkan untuk keperluan donatur. Mohon tidak membagikan foto dan data anak tanpa izin yayasan.</div>
+</footer>
+
+<script>
+const PER_HALAMAN = 24;
+// GANTI dengan URL web app Anda (berakhiran /exec, tanpa /u/1/)
+const API_URL = 'https://script.google.com/macros/s/AKfycbwdFL2wNtxQqrg4ahnutJQiw4MPgkNYKAcyNpBQdrZMkqTlC7cHtBh2WqfoM05z22o1Jw/exec';
+
+// credentials:'omit' = tidak membawa akun Google pengunjung, jadi multi-akun tidak mengganggu
+async function api(url, opsi){
+  const r = await fetch(url, Object.assign({credentials:'omit', redirect:'follow'}, opsi));
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.error || 'Gagal');
+  return j;
+}
+
+let semua = [], tampil = 0, filterKondisi = '';
+const pilihan = new Set();
+const $ = id => document.getElementById(id);
+
+function judul(s){return s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function muat(){
+  $('grid').innerHTML = '<div class="skel"></div>'.repeat(8);
+  api(API_URL + '?action=album')
+    .then(j => { semua = j.data; isiWilayah(); statistik(); render(true); })
+    .catch(() => {
+      $('grid').innerHTML = '<div class="galat" style="grid-column:1/-1">Data belum bisa dimuat. Muat ulang halaman, atau hubungi admin yayasan.</div>';
+      $('hasil').textContent = '';
+    });
+}
+
+function isiWilayah(){
+  const w = [...new Set(semua.map(a=>a.wilayah).filter(Boolean))].sort();
+  $('wilayah').innerHTML = '<option value="">Semua wilayah</option>' + w.map(x=>`<option>${esc(x)}</option>`).join('');
+}
+
+function statistik(){
+  const n = f => semua.filter(a=>a[f]).length;
+  const item = (b,l)=>`<div><b>${b}</b><span>${l}</span></div>`;
+  $('stats').innerHTML = item(semua.length,'Anak asuh')+item(n('yatim'),'Yatim')+item(n('yatimPiatu'),'Yatim piatu')+item(n('disabilitas'),'Disabilitas');
+}
+
+function terfilter(){
+  const w = $('wilayah').value, q = $('cari').value.trim().toLowerCase();
+  return semua.filter(a =>
+    (!w || a.wilayah === w) &&
+    (!filterKondisi || a[filterKondisi]) &&
+    (!q || a.nama.toLowerCase().includes(q) || (a.alm||[]).some(m => m.nama.toLowerCase().includes(q))));
+}
+
+function kartu(a){
+  const i = semua.indexOf(a);
+  const ini = a.nama.trim().charAt(0).toUpperCase();
+  const tags = [a.yatim&&'<span class="tag t-yatim">Yatim</span>', a.yatimPiatu&&'<span class="tag t-piatu">Yatim Piatu</span>', a.disabilitas&&'<span class="tag t-disab">Disabilitas</span>'].filter(Boolean).join('');
+  const sek = [a.jenjang, a.kelas && 'Kelas ' + a.kelas].filter(Boolean).join(', ');
+  const alm = (a.alm||[]).map(m => `<p class="alm"><b>Alm${m.label ? ' ' + m.label : ''}:</b> ${esc(judul(m.nama.replace(/^(alm(arhum(ah)?)?\.?\s+)/i,'')))}</p>`).join('');
+  const img = a.foto ? `<img src="${esc(a.foto)}" alt="Foto ${esc(judul(a.nama))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  return `<article class="card"><div class="foto"><span class="ini" aria-hidden="true">${esc(ini)}</span>${img}</div>
+  <div class="info"><h3>${esc(judul(a.nama))}</h3><p class="sek">${esc(sek || 'Data sekolah belum tersedia')}</p>
+  ${tags?`<div class="tags">${tags}</div>`:''}${alm}${a.wilayah?`<p class="wil">${esc(a.wilayah)}</p>`:''}${a.sapa?'<button class="pilih" disabled>Sudah didampingi donatur</button>':`<button class="pilih" data-i="${i}" aria-pressed="${pilihan.has(i)}">${pilihan.has(i)?'✓ Dipilih':'Pilih anak ini'}</button>`}</div></article>`;
+}
+
+function render(reset){
+  const data = terfilter();
+  if(reset) tampil = PER_HALAMAN;
+  $('hasil').textContent = `Menampilkan ${Math.min(tampil,data.length)} dari ${data.length} anak`;
+  $('grid').innerHTML = data.length ? data.slice(0,tampil).map(kartu).join('')
+    : '<div class="kosong" style="grid-column:1/-1">Tidak ada anak yang cocok. Coba ubah wilayah atau kondisi.</div>';
+  $('more').hidden = tampil >= data.length;
+}
+
+$('wilayah').onchange = () => render(true);
+$('cari').oninput = () => render(true);
+$('more').onclick = () => { tampil += PER_HALAMAN; render(false); };
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+  filterKondisi = c.dataset.f;
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  render(true);
+});
+
+function tombol(b,i){
+  const on = pilihan.has(i);
+  b.setAttribute('aria-pressed', on);
+  b.textContent = on ? '✓ Dipilih' : 'Pilih anak ini';
+}
+function perbarui(){
+  const n = pilihan.size;
+  $('bar').hidden = n === 0;
+  document.body.classList.toggle('adabar', n > 0);
+  $('jml').textContent = n + ' anak dipilih';
+}
+function isiDaftar(){
+  $('daftar').innerHTML = [...pilihan].map(i =>
+    `<li><span>${esc(judul(semua[i].nama))}</span><button type="button" class="hapus" data-i="${i}">Hapus</button></li>`).join('');
+}
+function bukaFoto(im){
+  const kecil = im.src, besar = kecil.replace(/sz=w\d+/, 'sz=w1600');
+  $('zfoto').src = kecil;                       // tampil dulu versi kecil agar tidak kosong
+  $('zfoto').alt = im.alt;
+  $('znama').textContent = im.alt.replace(/^Foto /, '');
+  $('zoom').showModal();
+  if (besar !== kecil) {                        // lalu ganti ke versi besar bila sudah termuat
+    const t = new Image(); t.referrerPolicy = 'no-referrer';
+    t.onload = () => { if ($('zoom').open) $('zfoto').src = besar; };
+    t.src = besar;
+  }
+}
+$('zoom').onclick = () => $('zoom').close();
+$('grid').onclick = e => {
+  const im = e.target.closest('.foto img');
+  if (im) { bukaFoto(im); return; }
+  const b = e.target.closest('.pilih'); if(!b || b.disabled) return;
+  const i = +b.dataset.i;
+  pilihan.has(i) ? pilihan.delete(i) : pilihan.add(i);
+  tombol(b, i); perbarui();
+};
+$('lanjut').onclick = () => {
+  isiDaftar();
+  $('frm').hidden = false; $('ok').hidden = true; $('fg').hidden = true;
+  $('kirim').disabled = false; $('kirim').textContent = 'Kirim minat';
+  $('dlg').showModal(); $('fn').focus();
+};
+$('daftar').onclick = e => {
+  const b = e.target.closest('.hapus'); if(!b) return;
+  pilihan.delete(+b.dataset.i); perbarui(); render(false);
+  pilihan.size ? isiDaftar() : $('dlg').close();
+};
+$('batal').onclick = $('tutup').onclick = () => $('dlg').close();
+$('frm').onsubmit = e => {
+  e.preventDefault();
+  const nama = $('fn').value.trim(), wa = $('fw').value.trim();
+  const galat = t => { $('fg').textContent = t; $('fg').hidden = false; };
+  if(!nama) return galat('Nama Anda belum diisi.');
+  if(wa.replace(/\D/g,'').length < 9) return galat('Nomor WhatsApp belum benar. Contoh: 081234567890');
+  const anak = [...pilihan].map(i => ({idKeluarga: semua[i].idKeluarga, namaAnak: semua[i].nama}));
+  $('fg').hidden = true; $('kirim').disabled = true; $('kirim').textContent = 'Mengirim...';
+  // Body teks biasa (tanpa header khusus) agar tidak kena blokir CORS
+  api(API_URL, {method:'POST', body: JSON.stringify({nama, wa, email:$('fe').value, pesan:$('fp').value, anak})})
+    .then(() => {
+      $('oktxt').textContent = `Minat Anda untuk ${anak.length} anak sudah kami terima. Tim yayasan akan segera menghubungi Anda.`;
+      $('frm').hidden = true; $('ok').hidden = false; $('frm').reset();
+      pilihan.clear(); perbarui(); render(false);
+    })
+    .catch(() => { galat('Belum terkirim. Periksa koneksi lalu coba lagi.'); $('kirim').disabled = false; $('kirim').textContent = 'Kirim minat'; });
+};
+
+muat();
+</script>
+</body>
+</html>
