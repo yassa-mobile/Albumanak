@@ -36,7 +36,7 @@ h1{font-size:clamp(1.6rem,4.8vw,3rem);line-height:1.12;font-weight:800;text-wrap
 
 .filter{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--garis);box-shadow:0 6px 16px -12px rgba(29,37,48,.35)}
 .filter .wrap{display:flex;flex-direction:column;gap:8px;padding-top:10px;padding-bottom:10px}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--kertas);border-radius:14px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--kertas);border-radius:14px}
 .chip{font:inherit;color:var(--teks);background:transparent;border:0;border-radius:10px;padding:7px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .15s}
 .chip b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
 .chip span{font-size:.7rem;font-weight:600;color:var(--redam)}
@@ -124,7 +124,7 @@ footer b{color:#fff}
   .brand{padding-top:28px}
   .hero{padding:36px 0 40px}
   .filter .wrap{flex-direction:row;align-items:center;gap:16px}
-  .chips{width:440px;flex:none}
+  .chips{width:360px;flex:none}
   .cariin{flex:1;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
   main.wrap{scroll-margin-top:80px;padding-top:22px}
 }
@@ -150,7 +150,6 @@ footer b{color:#fff}
 <section class="filter" aria-label="Filter anak">
   <div class="wrap">
     <div class="chips" role="group" aria-label="Kondisi anak">
-      <button class="chip" data-f="" aria-pressed="true"><b id="n-semua">–</b><span>Semua</span></button>
       <button class="chip" data-f="yatim" aria-pressed="false"><b id="n-yatim">–</b><span>Yatim</span></button>
       <button class="chip" data-f="yatimPiatu" aria-pressed="false"><b id="n-yatimPiatu">–</b><span>Yatim piatu</span></button>
       <button class="chip" data-f="disabilitas" aria-pressed="false"><b id="n-disabilitas">–</b><span>Disabilitas</span></button>
@@ -259,7 +258,6 @@ function isiWilayah(){
 function statistik(){
   const w = $('wilayah').value;
   const d = semua.filter(a => !w || a.wilayah === w);
-  $('n-semua').textContent = d.length.toLocaleString('id-ID');
   ['yatim','yatimPiatu','disabilitas'].forEach(f => $('n-'+f).textContent = d.filter(a=>a[f]).length.toLocaleString('id-ID'));
 }
 
@@ -303,8 +301,9 @@ $('wilayah').onchange = () => { statistik(); saring(); };
 $('cari').oninput = saring;
 $('more').onclick = () => { tampil += PER_HALAMAN; render(false); };
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-  filterKondisi = c.dataset.f;
-  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  // Klik lagi pada tombol yang aktif = batal filter (tampil semua anak)
+  filterKondisi = (filterKondisi === c.dataset.f) ? '' : c.dataset.f;
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === filterKondisi));
   saring();
 });
 
