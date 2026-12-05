@@ -286,7 +286,7 @@ function kartu(a){
 function render(reset){
   const data = terfilter();
   if(reset) tampil = PER_HALAMAN;
-  $('hasil').textContent = `Menampilkan ${Math.min(tampil,data.length)} dari ${data.length} anak`;
+  $('hasil').textContent = `Menampilkan ${Math.min(tampil,data.length)} dari ${data.length.toLocaleString('id-ID')} anak` + (data.length !== semua.length ? ` (total ${semua.length.toLocaleString('id-ID')} anak)` : '');
   $('grid').innerHTML = data.length ? data.slice(0,tampil).map(kartu).join('')
     : '<div class="kosong" style="grid-column:1/-1">Tidak ada anak yang cocok. Coba ubah wilayah atau kondisi.</div>';
   $('more').hidden = tampil >= data.length;
