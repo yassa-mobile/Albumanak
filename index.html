@@ -21,10 +21,14 @@ h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 .wrap{max-width:1152px;margin:0 auto;padding-left:var(--tepi);padding-right:var(--tepi)}
 
 header{background:var(--aspal);color:#fff}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem;padding-top:18px}
-.brand i{display:block;flex:none;width:30px;height:30px;border-radius:8px;background:var(--aspal2);position:relative}
-.brand i::after{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:4px;margin-left:-2px;
-  background:repeating-linear-gradient(var(--marka) 0 5px,transparent 5px 8px)}
+.brand{display:flex;align-items:center;gap:12px;padding-top:18px}
+.brand svg{flex:none;width:52px;height:52px;display:block}
+.brand .nm{display:flex;flex-direction:column;line-height:1.25}
+.brand .nm b{font-weight:800;font-size:1.02rem}
+.brand .nm a{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:500;font-size:.8rem;color:var(--marka);text-decoration:none;margin-top:2px}
+.brand .nm a:hover{text-decoration:underline}
+footer a{color:var(--marka);text-decoration:none}
+footer a:hover{text-decoration:underline}
 .hero{padding:22px 0 24px;max-width:680px}
 h1{font-size:clamp(1.6rem,4.8vw,3rem);line-height:1.12;font-weight:800;text-wrap:balance}
 .hero p{margin-top:10px;color:#c3ccd7;font-size:clamp(.92rem,1.6vw,1.05rem);max-width:56ch}
@@ -134,7 +138,7 @@ footer b{color:#fff}
 
 <header>
   <div class="wrap">
-    <div class="brand"><i></i> Yayasan Salam Satu Aspal</div>
+    <div class="brand"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo YASSA"><circle cx="50" cy="50" r="48" fill="#0B101E"/><g fill="#22C55E" stroke="#22C55E" stroke-linecap="round"><circle cx="28" cy="38" r="6" stroke="none"/><path d="M13 56 a15 15 0 0 1 30 0" fill="none" stroke-width="5"/><circle cx="72" cy="38" r="6" stroke="none"/><path d="M57 56 a15 15 0 0 1 30 0" fill="none" stroke-width="5"/><circle cx="50" cy="28" r="7.5" stroke="none"/><path d="M30 53 a20 20 0 0 1 40 0" fill="none" stroke-width="6.5"/></g><text x="50" y="76" font-family="Arial,sans-serif" font-weight="900" font-size="20" text-anchor="middle"><tspan fill="#fff">YAS</tspan><tspan fill="#22C55E">SA</tspan></text></svg><div class="nm"><b>Yayasan Salam Satu Aspal</b><a href="https://www.yayasansalamsatuaspal.com" target="_blank" rel="noopener">www.yayasansalamsatuaspal.com</a></div></div>
     <div class="hero">
       <h1>Kenali anak-anak yang menunggu uluran tangan Anda</h1>
       <p>Pilih anak yang ingin Anda dampingi pendidikannya, lalu tim yayasan akan menghubungi Anda lewat WhatsApp.</p>
@@ -185,7 +189,7 @@ footer b{color:#fff}
 <dialog id="zoom" aria-label="Foto diperbesar"><div class="zin"><button type="button" class="zx" aria-label="Tutup foto">✕</button><img id="zfoto" alt="" referrerpolicy="no-referrer"><p id="znama"></p></div></dialog>
 
 <footer>
-  <div class="wrap"><b>Yayasan Salam Satu Aspal</b><br>
+  <div class="wrap"><b>Yayasan Salam Satu Aspal</b><br><a href="https://www.yayasansalamsatuaspal.com" target="_blank" rel="noopener">www.yayasansalamsatuaspal.com</a><br>
   Data anak ditampilkan untuk keperluan donatur. Mohon tidak membagikan foto dan data anak tanpa izin yayasan.</div>
 </footer>
 
