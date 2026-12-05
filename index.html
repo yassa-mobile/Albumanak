@@ -209,12 +209,39 @@ const $ = id => document.getElementById(id);
 function judul(s){return s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
+let SESI = '';
+
+// Tukar tiket dari Yassa Hub menjadi sesi. Tanpa tiket/sesi, halaman tidak memuat data apa pun.
+async function masuk(){
+  const m = location.hash.match(/tiket=([^&]+)/);
+  if (m) {
+    history.replaceState(null, '', location.pathname + location.search); // hapus tiket dari URL
+    try {
+      const j = await api(API_URL, {method:'POST', body: JSON.stringify({aksi:'masuk', tiket:m[1]})});
+      SESI = j.sesi;
+      try { sessionStorage.setItem('sesi', SESI); } catch(e){}
+    } catch(e) { return tolak(e.message); }
+  } else {
+    try { SESI = sessionStorage.getItem('sesi') || ''; } catch(e){}
+  }
+  if (!SESI) return tolak('Silakan buka Album Anak lewat aplikasi Yassa Hub.');
+  muat();
+}
+
+function tolak(pesan){
+  document.body.innerHTML = '<p style="padding:3rem 1.5rem;text-align:center;font-family:sans-serif;line-height:1.6">' + esc(pesan) + '</p>';
+}
+
 function muat(){
   $('grid').innerHTML = '<div class="skel"></div>'.repeat(8);
-  api(API_URL + '?action=album')
+  api(API_URL, {method:'POST', body: JSON.stringify({aksi:'album', sesi:SESI})})
     .then(j => { semua = j.data; isiWilayah(); statistik(); render(true); })
     .catch(e => {
-      $('grid').innerHTML = '<div class="galat" style="grid-column:1/-1">Data belum bisa dimuat. Muat ulang halaman, atau hubungi admin yayasan.<br><small>Versi 2. Rincian: ' + esc(e.name + ': ' + e.message) + '</small></div>';
+      if (e.message === 'SESI_HABIS') {
+        try { sessionStorage.removeItem('sesi'); } catch(x){}
+        return tolak('Sesi habis. Tutup lalu buka lagi Album Anak dari Yassa Hub.');
+      }
+      $('grid').innerHTML = '<div class="galat" style="grid-column:1/-1">Data belum bisa dimuat. Muat ulang halaman, atau hubungi admin yayasan.</div>';
       $('hasil').textContent = '';
     });
 }
@@ -335,16 +362,16 @@ $('frm').onsubmit = e => {
   const anak = [...pilihan].map(i => ({idKeluarga: semua[i].idKeluarga, namaAnak: semua[i].nama}));
   $('fg').hidden = true; $('kirim').disabled = true; $('kirim').textContent = 'Mengirim...';
   // Body teks biasa (tanpa header khusus) agar tidak kena blokir CORS
-  api(API_URL, {method:'POST', body: JSON.stringify({nama, wa, email:$('fe').value, pesan:$('fp').value, anak})})
+  api(API_URL, {method:'POST', body: JSON.stringify({aksi:'minat', sesi:SESI, nama, wa, email:$('fe').value, pesan:$('fp').value, anak})})
     .then(() => {
       $('oktxt').textContent = `Minat Anda untuk ${anak.length} anak sudah kami terima. Tim yayasan akan segera menghubungi Anda.`;
       $('frm').hidden = true; $('ok').hidden = false; $('frm').reset();
       pilihan.clear(); perbarui(); render(false);
     })
-    .catch(() => { galat('Belum terkirim. Periksa koneksi lalu coba lagi.'); $('kirim').disabled = false; $('kirim').textContent = 'Kirim minat'; });
+    .catch(e => { if (e.message === 'SESI_HABIS') return tolak('Sesi habis. Tutup lalu buka lagi Album Anak dari Yassa Hub.'); galat('Belum terkirim. Periksa koneksi lalu coba lagi.'); $('kirim').disabled = false; $('kirim').textContent = 'Kirim minat'; });
 };
 
-muat();
+masuk();
 </script>
 </body>
 </html>
